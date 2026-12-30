@@ -244,7 +244,8 @@ class NetworkImageLoader {
       for (int i = 0; i < len; i++) {
         if (image[i] == 0x21 && image[i + 1] == 0xF9 && image[i + 2] == 0x04) {
           final int delay = image[i + 4] | (image[i + 5] << 8);
-          if (delay < 10) {
+          // same as browsers: only 0-10ms delays are treated as invalid and replaced with 100ms
+          if (delay < 2) {
             image[i + 4] = 0x0A;
           }
           i += 5;
